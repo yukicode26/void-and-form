@@ -1,5 +1,9 @@
 # React Design System
 
+## VOID & FORM website
+
+The app now opens the fictional architecture portfolio. See the [implementation and local review guide](docs/VOID-AND-FORM.md) and [image usage record](docs/VOID-AND-FORM-ASSETS.md). Run `npm run dev` for the website; the design system showcase remains in Storybook. Human design approval is complete after Correction Round 1; changes remain uncommitted and unpublished. See the [workflow lessons and proposed skill improvements](docs/WORKFLOW-LESSONS.md).
+
 ## Project overview
 
 A small design system built to practise creating reusable, accessible React components. It includes shared design tokens, component documentation in Storybook, and example forms that show how the components work together.
