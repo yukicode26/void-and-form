@@ -21,7 +21,10 @@ This roadmap tracks the order of work. See [PROGRESS.md](PROGRESS.md) for the cu
 | 3.3 Development Skills | Complete | Repository-scoped website-builder skill and planning-only verification passed. See [results and limitations](PROGRESS.md#phase-33-verification), including existing-session automatic selection and simulated MCP unavailability. |
 | 3.4 Project Starter | Complete | Added the [starter guide](project-starter.md), Quick Start, Node version file, and package-name-independent Storybook imports. The user confirmed [local portability and successful GitHub Actions CI](PROGRESS.md#user-reported-template-verification) in `website-starter-demo`. |
 | 3.5 Workflow Validation | Complete | Two website trials passed; AFTER SIGNAL verified independent automatic skill selection, SKILL.md loading, native MCP and focused testing before full testing. The user approved both designs and confirmed mobile layouts and interactions. See the [completion record](PROGRESS.md#completed-workflow-validation--2026-11-28). |
-| 4 — Real Website Development | Planned — next task | Apply the design system and validated workflow to a real website. |
+| 4 — Real Website Development | Locally verified and human-approved | VOID & FORM completed after one correction round; final approval and verification limits recorded in PROGRESS.md. Intentionally uncommitted; no push/deployment. |
+| 4.1 Planning | Approved | User approved the plan and React Router dependency after compatibility checks. |
+| 4.2–4.5 Implementation and verification | Complete locally | Correction Round 1 verified: 78 passing tests, 98.06% line coverage, both builds and production browser review. Fresh results/limits are in PROGRESS.md. |
+| 4.6 Human design acceptance | Approved — 2026-11-28 | User confirmed all five review criteria satisfied after Correction Round 1. Commit/push remain unauthorised. |
 | 5 — Development Automation | Planned | Automate repeatable checks and delivery steps. |
 | 6 — Visual Customisation and AI Integration | Planned | Extend visual customisation and validate useful AI integrations. |
 | 7 — Portfolio and Commercial Readiness | Planned | Prepare portfolio material and review commercial use requirements. |

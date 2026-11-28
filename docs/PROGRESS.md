@@ -251,6 +251,99 @@ These are human acceptance confirmations supplied by the user, separate from aut
 
 This documentation-only finalisation changes no application source and reruns no tests, builds or CI. Phase 4 — Real Website Development is the next task.
 
+## Phase 4 — VOID & FORM implementation — 2026-11-28
+
+### Scope, approval and execution record
+
+- Phase 4.1 plan approved by the user. Explicit approval covers staged implementation and `react-router` as the only new direct runtime dependency after compatibility checks. Additional instructions: editorial visual quality, coherent licensed photos, explicit fiction labels, unchanged shared APIs/tests, meaningful new tests, complete checks, elapsed time/correction tracking, separate design-system observations, no deployment/commit/push, human design approval before committing.
+- Recorded implementation start: **2026-11-28 21:20:55 AEDT**. **Recorded finish: 2026-11-28 21:40:55 AEDT; elapsed implementation and verification window: 20 minutes.** This window includes tools and approval waits; active coding time and approval-wait duration were not separately measured. Time before the first captured timestamp is unrecorded. Phase 4.1 planning duration remains unrecorded.
+- Human correction rounds: **0** at the initial implementation handoff. Plan approval and the accompanying scope instructions were the baseline. Subsequent Correction Round 1 and final approval are recorded below.
+- **21 outside-sandbox command invocations** were requested for registry/image access, browser execution, local servers and test retries. Actual human approval-dialog count is unrecorded: approved prefix rules can allow later invocations automatically. No shared-component refactor or extra dependency approval was requested.
+- Initial checkout was clean with `be58645 Initial commit` only. Earlier roadmap/history references and user-reported checks describe starter history, not independently available commits in this checkout.
+- Skills used: website-builder (primary), frontend-design, ponytail and vercel-react-best-practices. Native Storybook docs-list, relevant component docs and the ContactForm story were read; existing task results were reused and Button documentation was refreshed. Native preview/test tools are not exposed by the configured documentation-only MCP allowlist.
+
+### Delivered
+
+- Home, Projects, dynamic project details, Studio, Services, Contact and Not Found. URL-backed category filters support reload and browser history; unknown slugs and categories have recovery paths. Mobile navigation supports keyboard activation/Escape; page changes focus main and scroll to top.
+- Four fictional concepts with one licensed reference photograph per concept, including explicitly labelled detail crops of that same photo. Rights/source/author/real-location records are in [VOID-AND-FORM-ASSETS.md](VOID-AND-FORM-ASSETS.md). One artwork/signage-heavy candidate was rejected before inclusion. Local JPEG/WebP assets have 480/960/1800px variants, dimensions and loading priorities.
+- Local enquiry validation, associated errors, first-invalid focus, clear demo feedback and reset. Browser verification observed no submission requests, URL values, cookies, localStorage or sessionStorage.
+- Scoped editorial grids, oversized system typography and warm white/charcoal/stone roles. Reused **7 shared components**: Container, Section, Button, FormField, Select, Textarea and Alert. New website-only layout/navigation, project/image composition, metadata and enquiry form. No shared API, source, story, existing test or showcase changed.
+- `react-router` **8.5.3** is the only new direct runtime dependency. Registry engine/peer requirements match Node 24.22.1, React/React DOM 19.3.1 and types 19.3.0. Router's two transitive dependencies are recorded in the lockfile.
+- Ten new Storybook interaction stories and a repeatable Playwright route/viewport/history/privacy review script. Usage, architecture, limitations and potential shared improvements are documented separately in [VOID-AND-FORM.md](VOID-AND-FORM.md). No speculative shared-library improvements were implemented.
+
+### Fresh verification in this checkout
+
+| Check | Result |
+| --- | --- |
+| Stage 4.2 types and focused routing tests | Passed; 2 tests, 3.64s |
+| Stage 4.3 types and focused listing/detail/filter tests | Passed; 7 tests, 3.27s |
+| Stage 4.4 corrected types/lint and focused page/form tests | Passed; 10 tests, 4.17s |
+| Final `npm run lint` and `npm exec --no -- tsc -b` | Passed |
+| Final `npm test` | Passed; 27 files, 78 tests, 9.89s; original 68 tests preserved |
+| Final `npm run test:coverage` | Passed; 27 files, 78 tests, 12.77s |
+| Coverage: statements / branches / functions / lines | 95.88% / 89.05% / 94.80% / 98.04% |
+| Website-only line coverage | 97.70%; standalone browser script coverage is not merged into Vitest |
+| Production build and Storybook build | Passed; final app JS 289.23kB, gzip 90.63kB; CSS 33.92kB, gzip 7.40kB |
+| Lint after builds; `git diff --check` | Passed |
+| Dev and production-preview browser review | Passed on both: 11 routes × 5 widths (320/375/768/1024/1440), loaded images, single h1, unique page title/description and OG metadata; keyboard/menu/skip/focus, filter reload/back/forward, detail reload, local form, 200% text at 375px, reduced-motion setting |
+| Screenshot inspection | Agent inspected desktop/mobile Home, desktop Projects, mobile Contact and mobile Stone House. Full capture required image decode/paint synchronisation; final captures contain the images. Human visual acceptance is pending. |
+| Contrast calculations | Foreground/background 13.87:1; muted/background 5.74:1; muted/surface 4.94:1; input/background 4.36:1; focus/background 7.79:1; footer text 9.52:1 |
+| Actual CI workflow inspection | Passed source review: Node 24, install, lint/types, coverage, app/Storybook builds, coverage artifact. GitHub Actions was **not run**; no remote CI success is claimed. |
+
+### Failures, retries and limits
+
+- Two sandboxed npm metadata attempts failed with ENOTFOUND; approved registry access succeeded. Initial image curl failed DNS resolution; approved downloads succeeded. A Pillow capability probe found it unavailable; existing Chromium produced image variants without another dependency.
+- Initial dev-server attempt failed with listen EPERM. Approved retry used 5174 because 5173 was occupied. Initial targeted tests failed with listen EPERM and executed zero tests; approved retry passed. A separate sandboxed Chromium capability probe failed macOS MachPort permissions; approved browser/image/test runs succeeded.
+- Stage 4.4 TypeScript found an incorrect form-event cast and unsupported test query options. Both were corrected; types and lint passed afterward.
+- Standalone browser review first caught an empty title caused by multiple React title children; corrected to one string. A later assertion ran before route focus settled; fixed test synchronisation. The next run caught 200% text overflow; fixed scoped text wrapping. Subsequent dev and production runs passed. These failed runs were not reported as completed passes.
+- The computer-use preview host was unavailable. Existing Playwright supplied browser verification and screenshots instead. Final JSON/screenshots are local temporary artifacts in `/tmp/void-form-review`, not published deliverables.
+- Existing empty-MDX-glob and large Storybook chunk warnings remain. Website stories opt into failing accessibility checks, but this does not establish complete WCAG compliance.
+- Production canonical/absolute share URLs await an approved `VITE_SITE_URL`; client metadata needs prerender evaluation for non-JS crawlers. Demo is noindex/nofollow. Static-host deep-link rewrites and real HTTP 404 responses are unverified outside Vite.
+- Safari/Firefox, physical devices, forced colours, full screen-reader review, field Core Web Vitals and throttled performance remain unverified. Human design approval is pending. No commits, pushes or deployments were made.
+
+### Human Design Review — Correction Round 1 — 2026-11-28
+
+- **Human correction count at correction handoff: 1.** Revised visual approval was pending at that point; the subsequent final approval is recorded below. The user reported that all reviewed pages, mobile layouts and interactions passed functional review, but rejected the initial visual direction as too similar to FORM & FIELD. This is user-supplied acceptance of the earlier functionality, separate from fresh checks below.
+- Requested direction: sculptural brutalism, monumental architecture, bold geometry, dramatic light/shadow and stronger editorial contrast. Replace the hero; do not repeat it in selected projects; verify rights; retain routes, interactions, accessibility and shared APIs; no new unnecessary dependencies; no commit/deployment.
+- Recorded start: **2026-11-28 22:02:21 AEDT**. **Finish: 2026-11-28 22:15:12 AEDT; elapsed window: 12 minutes 51 seconds.** Cumulative recorded implementation/correction windows: **32 minutes 51 seconds** (initial 20 minutes plus this round). Final verification is recorded below. Active coding time and approval-wait time are not measured separately.
+- Reused website-builder and frontend-design, with the existing ponytail/React performance guidance. Native Storybook discovery, Section Docs, Website Docs and the updated Home story were inspected. Container/Section still compose layouts; Button/FormField/Select/Textarea/Alert remain in the preserved interactive flows. No shared source/API/stories/tests changed. No dependencies added.
+- Rebuilt Home around an ink-coloured opening, condensed two-line Impact/system-fallback wordmark, independent low-angle concrete photo, contrasting manifesto slab and a new geometric three-project composition. Strengthened site-wide heading weights, cool concrete/ink semantic roles, monochrome photography, header/footer and selected-filter contrast. Consolidated superseded website CSS rules rather than adding shared abstractions.
+- Verified three new source pages and the Unsplash licence before inclusion. Replaced two project references; retained the other two and their provenance. The hero is a fifth, independent editorial reference, absent from project data and the selected-project section. Fiction and non-authorship labels remain explicit. See [asset record](VOID-AND-FORM-ASSETS.md). Removed superseded image variants; no mixed-building galleries.
+- Extracted the existing website image rendering into website-only ResponsiveImage with an explicit Photo type and source dimensions in photography.ts. This supports the actual editorial-photo use without inventing a fictional project for it. The ten existing website stories remain; Home now checks eager hero loading, reference disclosure and non-repetition, and project credit assertions reflect the replacement source. The standalone browser script now also verifies source aspect ratios and hero separation.
+- Focused check: first run **9 passed / 1 failed** because the new selected-section heading's line break joined words in its accessible name. Added a real whitespace boundary, also to the footer invitation. Retry: **10 passed**, 4.73s. An accidentally doubled website scope selector was caught in source review and corrected before final verification. Initial hero dimensions were corrected from decoded source data before the dimension checks.
+- Dev browser review passed 55 route/viewport combinations and existing keyboard/history/privacy/200%-text/reduced-motion checks, plus image dimensions and hero non-repetition. Agent inspected desktop/mobile Home, desktop Projects and mobile Stone House. Some long headless captures omitted an offscreen filtered photo; a separate normal-viewport and image capture confirmed correct rendering. This capture limit is documented rather than treated as an image-loading failure or complete visual proof.
+- Contrast rechecked: foreground/background **13.83:1**, muted/background **5.67:1**, muted/surface **4.75:1**, input boundary **4.15:1**, focus/background **7.13:1**, dark caption/background **8.99:1**.
+- Design-system limitations/potential improvements remain separately documented in [the implementation guide](VOID-AND-FORM.md#design-system-limits-and-possible-future-improvements); no speculative shared changes were implemented.
+
+| Correction Round 1 final check | Fresh result |
+| --- | --- |
+| Lint, TypeScript, app build, Storybook build, lint after builds | Passed |
+| `npm test` | Passed; 27 files, 78 tests, 11.09s |
+| `npm run test:coverage` | Passed; 27 files, 78 tests, 14.17s |
+| Statements / branches / functions / lines | 95.91% / 88.94% / 94.80% / 98.06%; website lines 97.75% |
+| App output | JS 290.33kB, gzip 90.92kB; CSS 37.33kB, gzip 7.94kB |
+| `git diff --check`; shared source/example/showcase diff | Passed; shared files remain unchanged |
+| Final production-preview review | Passed; 55 route/viewport combinations plus source dimensions, hero non-repetition, keyboard/history/privacy and 200% text checks |
+| CI | Actual workflow source rechecked; GitHub Actions not executed |
+
+**16 outside-sandbox command invocations** were requested in this round for downloads, existing Chromium image processing, local servers and browser checks. Actual human approval-dialog count is unrecorded because prefix rules may auto-approve commands. No approval was requested for extra dependencies or shared refactoring. Owned dev/preview servers were stopped after verification; no other running servers were stopped.
+
+Existing MDX-glob and large Storybook-chunk warnings remain; one intermediate Storybook build also reported non-fatal plugin timing diagnostics. All final checks above were actually executed. No packages were installed in this round. Cross-browser, screen-reader, field-performance and hosting/SEO limitations from the initial record remain. Human visual acceptance was not yet available at that handoff; see the subsequent final approval record. Native Website documentation still suggests an unpublished package import; actual source uses verified local imports and no workflow adapter change was made.
+
+
+### Final human design approval and pre-commit audit — 2026-11-28
+
+- **Human design approval received.** The user confirmed all five human visual review criteria were satisfied and explicitly accepted differentiation from FORM & FIELD through sculptural photography, bold typography, geometric composition and stronger visual contrast. The exact wording of the five individual criteria was not resupplied; no invented per-criterion checklist is claimed. Earlier human functional acceptance remains recorded separately.
+- **Final human correction count: 1.** Recorded development windows remain **32m 51s**: initial 20m plus Correction Round 1 12m 51s. Planning time remains unrecorded. This final audit/documentation window began **22:20:42 AEDT**; **finished 22:27:53 AEDT (7m 11s)**. Recorded development plus final audit totals **40m 02s**, excluding unrecorded planning and between-turn human review time. Active work and tool/approval waits are not separately measured.
+- Verified repository root and both origin URLs: `/Users/ymckay/Documents/Yuki Projects/void-and-form`, `https://github.com/yukicode26/void-and-form.git`. All writes stayed in this checkout or temporary audit artifacts. No writes to the original my-design-system repository or its skill. Shared component/example/showcase and local website-builder skill diffs remain empty.
+- Confirmed every required quality command passed **after the final redesign source changes**: lint, TypeScript, 78 tests in 27 files, coverage, app build, Storybook build and lint after builds. The fresh results are in the Correction Round 1 table above (98.06% line coverage). This acceptance turn changes documentation only; those still-valid full test/build results were not relabelled as fresh runs in this turn.
+- **Fresh acceptance audit:** production browser script passed 55 route/viewport combinations plus filter/deep-link/reload/back/forward, skip link, mobile menu/Escape, route focus, source dimensions, hero separation, 200% text, reduced-motion setting and demo-form no-transmission/storage checks. This verifies the existing routes and accessible interaction features, not complete WCAG compliance.
+- **Fresh small-text audit:** 33 screens/states (10 routes plus contact errors at 320/375/1440px), zero font-size/contrast failures. Smallest rendered ordinary text **12px**, used for metadata/captions; main navigation/field labels 14px and base body text 16px, with some secondary explanatory copy at 14–15.2px. Minimum measured normal-text contrast **4.75:1**. Main/background 13.83:1, muted/background 5.67:1, dark captions 8.99:1. Control-boundary and focus calculations remain 4.15:1 and 7.13:1 respectively. Source review found wrapping rather than text ellipsis/truncation. The approved UI needed no change.
+- **Asset reconciliation:** all 5 current sources and 4 photographers match the licence/provenance ledger and rendered credit composition; all 30 JPEG/WebP variants exist and superseded variants are absent. Individual-page licence verification was performed before inclusion during development; this turn reconciled those existing records rather than claiming new ownership clearance. Reference/non-authorship and fictional-project labels remain explicit. No new downloads or assets were introduced.
+- Documented reuse, timing, lessons and proposed art-direction/differentiation improvements in [WORKFLOW-LESSONS.md](WORKFLOW-LESSONS.md). Recommendations were not applied to any skill or starter repository. The seven reused components and separate design-system limitations remain documented.
+- Three outside-sandbox invocations requested for the local preview and browser audits; human dialog count unrecorded because prefix approvals may apply. All audits passed without retry or failure. No dependencies installed. CI workflow source is unchanged and inspected; GitHub Actions itself remains unexecuted. Cross-browser/assistive technology, field-performance and hosting/SEO limits remain as previously recorded.
+- **No commit, staging, push or deployment.** Recommended commit: `feat: build VOID & FORM architecture portfolio`. Final Git state: 7 modified tracked files, 46 untracked files (including 30 image variants), nothing staged. The user retains control of when to commit.
+
 ## Known issues and limits
 
 - Storybook defaults to reporting accessibility violations without failing. Selected stories opt in to failing on violations, so a green suite alone is not a full accessibility audit.
