@@ -344,6 +344,27 @@ Existing MDX-glob and large Storybook-chunk warnings remain; one intermediate St
 - Three outside-sandbox invocations requested for the local preview and browser audits; human dialog count unrecorded because prefix approvals may apply. All audits passed without retry or failure. No dependencies installed. CI workflow source is unchanged and inspected; GitHub Actions itself remains unexecuted. Cross-browser/assistive technology, field-performance and hosting/SEO limits remain as previously recorded.
 - **No commit, staging, push or deployment.** Recommended commit: `feat: build VOID & FORM architecture portfolio`. Final Git state: 7 modified tracked files, 46 untracked files (including 30 image variants), nothing staged. The user retains control of when to commit.
 
+### Cloudflare Workers preparation — 2026-12-25
+
+Started 19:28:31 AEDT; finish time unrecorded. No design, component or dependency changes. The user approved the commit and force-push; not deployed. See the [deployment settings](VOID-AND-FORM.md#cloudflare-workers-deployment).
+
+- Added `wrangler.jsonc`, `public/_headers` and Wrangler ignore rules.
+- Fresh local results: lint before and after builds, TypeScript, 78 tests in 27 files, coverage (98.06% lines), production build and Storybook build passed.
+- The production build passed 55 route/viewport checks, plus project page, filter, history, contact validation and no-transmission checks, with the new headers applied by a temporary local server. No console or Content Security Policy errors.
+- One temporary filter check read counts before React updated. It passed after waiting for the update; the website was not at fault.
+- `npm audit --omit=dev` found 0 vulnerabilities. The full audit found 3 development-only entries; see [dependency maintenance](#dependency-maintenance).
+- With approval, the two existing commits were rewritten to replace a personal email with the GitHub noreply address: `be58645` became `2734182` and `8cda18f` became `ccd4774`. Contents, messages, names and dates are unchanged. GitHub's signature on the initial commit could not be kept. This clone uses the noreply address for future commits.
+- Wrangler 4.177.0, installed only in a temporary folder, passed `wrangler deploy --dry-run`. In its local runtime, the security headers, deep links and all 55 route/viewport checks passed.
+- Not verified: the live Cloudflare deployment and browsers other than Chromium. GitHub Actions passed for the original `8cda18f`; check the Actions tab for results after this commit.
+
+## Dependency maintenance
+
+Recorded 2026-12-25. All entries are development-only; none reach the production bundle. Dependency updates need approval.
+
+- **`cross-spawn` 7.0.6 (critical, through ESLint):** command and argument injection on Windows only. It does not affect the Linux build or the site. Update to 7.1.1 or later; 7.1.0 leaves [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f) open.
+- **`glob` 13.0.7 and `minimatch` 10.2.6 / 11.0.9 (moderate, through Storybook docgen and ESLint tooling):** npm now reports a fix through `npm audit fix`.
+- After updating, rerun both audits and the full verification commands.
+
 ## Known issues and limits
 
 - Storybook defaults to reporting accessibility violations without failing. Selected stories opt in to failing on violations, so a green suite alone is not a full accessibility audit.
@@ -353,4 +374,4 @@ Existing MDX-glob and large Storybook-chunk warnings remain; one intermediate St
 
 ## Next task
 
-Start **Phase 4 — Real Website Development**: apply the design system and validated AI-assisted workflow to a real website, carrying forward the verification limitations above.
+Connect the repository to Cloudflare Workers and deploy after approval. Check headers, deep links and filters on the live URL.

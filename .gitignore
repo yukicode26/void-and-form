@@ -21,6 +21,10 @@ storybook-static
 !.env.example
 *.local
 
+# Cloudflare Wrangler
+.wrangler
+.dev.vars*
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

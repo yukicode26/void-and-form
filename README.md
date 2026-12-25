@@ -2,7 +2,7 @@
 
 ## VOID & FORM website
 
-The app now opens the fictional architecture portfolio. See the [implementation and local review guide](docs/VOID-AND-FORM.md) and [image usage record](docs/VOID-AND-FORM-ASSETS.md). Run `npm run dev` for the website; the design system showcase remains in Storybook. Human design approval is complete after Correction Round 1; changes remain uncommitted and unpublished. See the [workflow lessons and proposed skill improvements](docs/WORKFLOW-LESSONS.md).
+The app now opens the fictional architecture portfolio. See the [implementation and local review guide](docs/VOID-AND-FORM.md) and [image usage record](docs/VOID-AND-FORM-ASSETS.md). Run `npm run dev` for the website; the design system showcase remains in Storybook. Human design approval is complete after Correction Round 1; the site is committed and prepared for [Cloudflare Workers](docs/VOID-AND-FORM.md#cloudflare-workers-deployment), but not deployed. See the [workflow lessons and proposed skill improvements](docs/WORKFLOW-LESSONS.md).
 
 ## Project overview
 

@@ -70,6 +70,26 @@ Only `react-router` 8.5.3 was added as a direct runtime dependency. npm metadata
 
 The native Storybook documentation tools were used; their current allowlist exposes docs-list, docs-show and docs-show-story. stories-preview/test-run tools are not exposed here, so repository Storybook/Vitest checks and local browser verification supply the previews/tests.
 
+## Cloudflare Workers deployment
+
+The site is an assets-only Worker with no server code. `wrangler.jsonc` serves `dist/` and returns `index.html` for unknown paths. `public/_headers` sets the security headers. In Workers Builds, use:
+
+| Setting | Value |
+| --- | --- |
+| Worker name | `void-and-form` |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler@4 deploy` |
+| Root directory | Leave empty (repository root) |
+| Node.js | Read from `.nvmrc` (24) |
+| Build variables | None required. Optionally set `VITE_SITE_URL` to the final HTTPS origin, then rebuild |
+| Runtime variables, secrets and bindings | None |
+
+- Unknown URLs show the Not Found page with HTTP 200, because the fallback serves `index.html`.
+- The Content Security Policy allows same-origin resources only. Update it before adding analytics, external fonts or a real form endpoint.
+- Hashed assets keep Cloudflare's default revalidation. A long-lived cache rule could also cache the HTML fallback for a missing asset.
+- Only `dist/` is uploaded. Storybook is not part of this deployment.
+
 ## SEO, performance and publication boundaries
 
 Each route has a unique title and description plus Open Graph title, description, type and locale. If a real public origin is approved, set `VITE_SITE_URL` to a valid absolute URL before building to enable absolute canonical, Open Graph URL and share-image URLs. No made-up production domain is emitted. Development and this fictional demo default to `noindex, nofollow` in index.html.
